@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16 # Base image from Docker Hub
+    container_name: tip_counts_db # Custom container name
+    environment:
+      POSTGRES_USER: ${DB_USER} # Load database username from .env
+      POSTGRES_PASSWORD: ${DB_PASSWORD} # Load database password from .env
+      POSTGRES_DB: ${DB_NAME} # Load default database name from .env
+    ports:
+      - "5435:5432" # Map local port 5435 to container port 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Mount volume for persistent database storage
+
+volumes:
+  pgdata: # Named volume definition for PostgreSQL data
